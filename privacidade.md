@@ -42,7 +42,7 @@ São adotadas medidas técnicas de proteção, mas nenhum sistema elimina todos 
 
 ## 6. Compartilhamento e fornecedores
 
-O aplicativo e a página de exclusão utilizam serviços do Google, incluindo Google Sign-In, Firebase Authentication, Cloud Firestore e Firebase App Check, com Google Play Integrity no Android e reCAPTCHA Enterprise (Fraud Defense) na web. Esses fornecedores podem processar dados para fornecer autenticação, sincronização, integridade e proteção contra abuso, conforme seus próprios termos e políticas. O responsável pelo TN FINANCE não vende dados pessoais.
+O aplicativo e a página de exclusão utilizam serviços do Google, incluindo Google Sign-In, Firebase Authentication, Cloud Firestore e Firebase App Check, com Google Play Integrity no Android e reCAPTCHA Enterprise (Fraud Defense) na web. Esses fornecedores podem processar dados para fornecer autenticação, sincronização, integridade e proteção contra abuso, conforme seus próprios termos e políticas. O responsável pelo TN FINANCE não vende dados pessoais. Para conhecer o tratamento realizado pelos fornecedores, consulte a [Política de Privacidade do Google](https://policies.google.com/privacy?hl=pt-BR) e as [informações de privacidade do Firebase](https://firebase.google.com/support/privacy).
 
 Na árvore de dependências de execução da versão de lançamento auditada não foram identificadas bibliotecas de anúncios ou de análise/telemetria de terceiros comumente utilizadas, como AdMob, Google Analytics, Crashlytics, Sentry, Mixpanel ou AppsFlyer. Essa verificação se limita à versão examinada, não garante ausência de todo processamento técnico dos serviços Google/Firebase e não se aplica automaticamente a versões futuras. Qualquer inclusão de SDK ou alteração de funcionalidade exige nova avaliação e atualização das declarações aplicáveis.
 
@@ -57,6 +57,10 @@ Quando o fluxo externo é concluído com sucesso, ele bloqueia novas gravações
 
 A exclusão da conta TN FINANCE não exclui a Conta Google do usuário, arquivos JSON exportados para outros locais nem backups antigos do Google Drive. Esses arquivos externos devem ser removidos manualmente pelo próprio usuário.
 
+### Conservação antes da exclusão
+
+Os registros financeiros sincronizados e os dados da conta permanecem armazenados enquanto a conta estiver ativa, até que o usuário exclua os registros ou a conta. Dados locais permanecem no aparelho até serem removidos pelo usuário ou pelo fluxo de exclusão aplicável. Os serviços do Google podem manter registros técnicos conforme seus próprios prazos e condições; esta política não estabelece um prazo de eliminação para registros mantidos exclusivamente por esses serviços. Mensagens de suporte podem ser conservadas pelo período necessário ao atendimento e às obrigações aplicáveis.
+
 ### Retenção técnica após a exclusão
 
 Para impedir que sessões antigas ou aparelhos atrasados recriem dados após a exclusão, o sistema mantém no Firestore um marcador mínimo de bloqueio contendo o UID Firebase, o estado de exclusão e o horário da solicitação. Atualmente não há prazo automático definido para remover esse marcador; o identificador técnico permanece armazenado enquanto esse mecanismo de proteção estiver em uso. O marcador não contém as movimentações nem os orçamentos financeiros excluídos. Sua necessidade de conservação deve ser reavaliada considerando a finalidade de segurança e as obrigações legais aplicáveis. Solicitações relativas ao marcador podem ser encaminhadas ao contato de privacidade.
@@ -65,7 +69,7 @@ Se ocorrer um erro ou houver dúvida sobre a conclusão, não presuma que a excl
 
 ## 8. Direitos do titular
 
-O titular pode solicitar informações sobre o tratamento de seus dados, confirmação, acesso, correção e informações sobre compartilhamento pelo e-mail **tnfinancebrasil@gmail.com**. A exclusão da conta pode ser concluída pelos meios descritos nesta política, observadas as limitações técnicas e a retenção mínima explicadas acima.
+O titular pode solicitar confirmação do tratamento, acesso, correção, informações sobre compartilhamento, anonimização, bloqueio ou eliminação de dados desnecessários ou tratados irregularmente, portabilidade e revogação do consentimento quando aplicável, pelo e-mail **tnfinancebrasil@gmail.com**, observadas as condições e exceções legais. O titular também pode encaminhar petição à Autoridade Nacional de Proteção de Dados (ANPD), nos termos da legislação aplicável. A exclusão da conta pode ser concluída pelos meios descritos nesta política, observadas as limitações técnicas e a retenção mínima explicadas acima.
 
 ## 9. Alterações desta política
 
