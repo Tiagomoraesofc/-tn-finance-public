@@ -4,32 +4,52 @@ permalink: /exclusao-de-conta.html
 ---
 
 # Exclusão de conta — TN FINANCE
-> **RASCUNHO DE IMPLEMENTAÇÃO — NÃO INFORMAR COMO DISPONÍVEL ATÉ CONFIGURAR O FIREBASE, PUBLICAR O SITE E TESTAR O FLUXO COMPLETO.**
 
-## Como solicitar a exclusão
-Quando a página externa estiver ativa, acesse **[Excluir conta TN FINANCE](./excluir-conta.html)** e entre com a mesma Conta Google usada no aplicativo. Após confirmar a identidade, leia os efeitos da exclusão e confirme a solicitação.
+Você pode concluir a exclusão da sua conta TN FINANCE pelo próprio aplicativo ou pela página externa.
 
-A página deverá bloquear novas gravações, excluir as movimentações e os orçamentos sincronizados no Firebase e excluir a conta de autenticação TN FINANCE. Se houver falha em alguma etapa, a página deverá informar que a exclusão não foi concluída e orientar a tentativa segura de retomada. Não presuma que a conta foi excluída sem a confirmação final.
+## Opção 1 — Página externa
 
-Também é possível iniciar a exclusão pela opção disponível nas configurações do aplicativo.
+1. Acesse [Excluir conta TN FINANCE](https://tiagomoraesofc.github.io/-tn-finance-public/excluir-conta.html).
+2. Entre com a mesma Conta Google utilizada no TN FINANCE.
+3. Confira o e-mail apresentado e leia os avisos sobre os dados que serão excluídos e os que permanecerão.
+4. Marque a confirmação e pressione **Excluir minha conta TN FINANCE**.
+5. Aguarde a mensagem final de conclusão.
+
+A página externa autentica sua Conta Google para confirmar que você controla a conta. Ela não solicita sua senha Google nem códigos de autenticação.
+
+## Opção 2 — Pelo aplicativo
+
+Abra as configurações do TN FINANCE e utilize a opção de exclusão de conta. Siga as etapas exibidas no aplicativo até receber a confirmação do resultado.
 
 ## O que é excluído
-- Conta de autenticação do TN FINANCE.
-- Movimentações e orçamentos sincronizados no Firebase.
-- Dados locais no aparelho em que o fluxo do aplicativo é concluído; aparelhos offline precisam se conectar e abrir o app para executar a limpeza local após reconhecer o marcador.
+
+Quando o procedimento é concluído com sucesso:
+
+- A conta de autenticação TN FINANCE (Firebase Authentication).
+- As movimentações e os orçamentos sincronizados no Cloud Firestore.
+- No fluxo iniciado pelo aplicativo, os dados locais do aparelho em que a exclusão é concluída.
+
+A exclusão pela página externa não apaga diretamente os dados locais de nenhum aparelho. Os outros aparelhos precisam voltar a ficar online e ter o TN FINANCE aberto para reconhecer o marcador de exclusão e concluir a limpeza local.
 
 ## O que não é excluído automaticamente
-- A Conta Google do usuário.
+
+- Sua Conta Google.
 - Arquivos JSON exportados para Downloads ou outros locais.
-- Backups antigos que tenham sido enviados ao Google Drive em versões anteriores. Esses arquivos devem ser removidos manualmente pelo próprio usuário.
+- Backups antigos enviados ao Google Drive por versões anteriores do TN FINANCE. Esses arquivos devem ser removidos manualmente na própria conta Google.
+- Dados locais de aparelhos que ainda estejam offline ou que não tenham sido abertos novamente para processar o marcador de exclusão.
 
 ## Registro técnico mínimo
-Para impedir que aparelhos antigos recriem dados após a exclusão, o sistema mantém um marcador de bloqueio no Firestore com UID, estado de exclusão e horário da solicitação. Esse marcador técnico não contém as movimentações nem os orçamentos excluídos. Atualmente não há prazo automático definido para removê-lo; essa retenção deverá ser reavaliada e descrita na política de privacidade.
+
+Para impedir que sessões antigas recriem dados após a exclusão, o sistema mantém no Firestore um marcador de bloqueio com o UID Firebase, o estado de exclusão e o horário da solicitação. Atualmente não há prazo automático definido para remover esse marcador. Ele não contém as movimentações nem os orçamentos excluídos.
 
 ## Se ocorrer um erro
-Não envie senha, código de autenticação ou token. Entre em contato com **tnfinancebrasil@gmail.com**, informando apenas o e-mail Google da conta TN FINANCE e a mensagem de erro. O suporte orientará a retomada segura do processo; nunca pedirá credenciais.
+
+Não presuma que a exclusão foi concluída se a página ou o aplicativo apresentar uma falha. Entre em contato com **tnfinancebrasil@gmail.com**, informando o e-mail Google utilizado no TN FINANCE e a mensagem de erro. O suporte orientará a retomada segura do processo.
+
+Nunca envie senha, código de autenticação ou token de acesso.
 
 ## Responsável
+
 **TN TECNOLOGIA**  
 Responsável: Paulo Tiago Negreiros de Moraes  
 E-mail: **tnfinancebrasil@gmail.com**
