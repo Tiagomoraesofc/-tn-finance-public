@@ -19,9 +19,9 @@ O TN FINANCE é destinado exclusivamente a pessoas com 18 anos ou mais. Menores 
 
 Conforme o uso dos recursos, podem ser tratados:
 
-- **Dados de conta:** identificador Firebase (UID) e endereço de e-mail associado à autenticação Google.
+- **Dados de conta:** identificador Firebase (UID) e endereço de e-mail associado à autenticação Google. Dependendo dos atributos disponibilizados pela conta Google, o Firebase Authentication também pode receber e armazenar informações de perfil, como nome e foto associados à conta. O login é opcional para o uso local do aplicativo.
 - **Dados financeiros inseridos pelo usuário:** descrição, valor, natureza da movimentação (receita ou despesa), categoria, data e valores de orçamento.
-- **Dados técnicos:** informações necessárias à autenticação, integridade do aplicativo, prevenção de abuso, operação, conexão e diagnóstico processadas pelos serviços Google/Firebase utilizados, incluindo Firebase Authentication, Cloud Firestore, Google Play Integrity e reCAPTCHA.
+- **Dados técnicos:** informações necessárias à autenticação, integridade do aplicativo, prevenção de abuso, operação, conexão e diagnóstico processadas pelos serviços Google/Firebase utilizados, incluindo Firebase Authentication, Cloud Firestore, Firebase App Check com Google Play Integrity no Android e reCAPTCHA Enterprise (Fraud Defense) na página de exclusão web. Esses serviços podem processar identificadores técnicos, endereço IP, informações de conexão e sinais de integridade e prevenção de abuso.
 - **Mensagens de suporte:** informações que o usuário decidir incluir voluntariamente ao entrar em contato.
 
 O manifesto Android da versão auditada não solicita permissões de contatos, localização, câmera ou microfone. Essa informação deve ser reavaliada sempre que houver alterações no aplicativo.
@@ -42,7 +42,7 @@ São adotadas medidas técnicas de proteção, mas nenhum sistema elimina todos 
 
 ## 6. Compartilhamento e fornecedores
 
-O aplicativo utiliza serviços do Google, incluindo Google Sign-In, Firebase Authentication, Cloud Firestore, Google Play Integrity e reCAPTCHA. Esses fornecedores podem processar dados para fornecer autenticação, sincronização, integridade e proteção contra abuso, conforme seus próprios termos e políticas. O responsável pelo TN FINANCE não vende dados pessoais.
+O aplicativo e a página de exclusão utilizam serviços do Google, incluindo Google Sign-In, Firebase Authentication, Cloud Firestore e Firebase App Check, com Google Play Integrity no Android e reCAPTCHA Enterprise (Fraud Defense) na web. Esses fornecedores podem processar dados para fornecer autenticação, sincronização, integridade e proteção contra abuso, conforme seus próprios termos e políticas. O responsável pelo TN FINANCE não vende dados pessoais.
 
 Na árvore de dependências de execução da versão de lançamento auditada não foram identificadas bibliotecas de anúncios ou de análise/telemetria de terceiros comumente utilizadas, como AdMob, Google Analytics, Crashlytics, Sentry, Mixpanel ou AppsFlyer. Essa verificação se limita à versão examinada, não garante ausência de todo processamento técnico dos serviços Google/Firebase e não se aplica automaticamente a versões futuras. Qualquer inclusão de SDK ou alteração de funcionalidade exige nova avaliação e atualização das declarações aplicáveis.
 
@@ -59,7 +59,7 @@ A exclusão da conta TN FINANCE não exclui a Conta Google do usuário, arquivos
 
 ### Retenção técnica após a exclusão
 
-Para impedir que sessões antigas ou aparelhos atrasados recriem dados após a exclusão, o sistema mantém no Firestore um marcador mínimo de bloqueio contendo o UID Firebase, o estado de exclusão e o horário da solicitação. Atualmente não há prazo automático definido para remover esse marcador; o identificador técnico permanece armazenado enquanto esse mecanismo de proteção estiver em uso. O marcador não contém as movimentações nem os orçamentos financeiros excluídos.
+Para impedir que sessões antigas ou aparelhos atrasados recriem dados após a exclusão, o sistema mantém no Firestore um marcador mínimo de bloqueio contendo o UID Firebase, o estado de exclusão e o horário da solicitação. Atualmente não há prazo automático definido para remover esse marcador; o identificador técnico permanece armazenado enquanto esse mecanismo de proteção estiver em uso. O marcador não contém as movimentações nem os orçamentos financeiros excluídos. Sua necessidade de conservação deve ser reavaliada considerando a finalidade de segurança e as obrigações legais aplicáveis. Solicitações relativas ao marcador podem ser encaminhadas ao contato de privacidade.
 
 Se ocorrer um erro ou houver dúvida sobre a conclusão, não presuma que a exclusão terminou. Entre em contato pelo e-mail **tnfinancebrasil@gmail.com**, informando o e-mail Google da conta e a mensagem de erro. Nunca envie senha, código de autenticação ou token de acesso.
 
