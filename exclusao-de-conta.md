@@ -1,23 +1,35 @@
-# Solicitação de exclusão de conta — TN FINANCE
-> **RASCUNHO PARA REVISÃO — NÃO PUBLICAR AINDA.** A página externa só deve ser publicada depois de testar o processo real de recebimento, verificação e atendimento dos pedidos.
+# Orientação para exclusão de conta — TN FINANCE
+> **RASCUNHO PARA REVISÃO — NÃO PUBLICAR AINDA.** Esta página deve ser publicada somente depois da revisão final do texto e da confirmação dos canais de suporte.
 
-## Como solicitar
-A exclusão pode ser iniciada no próprio aplicativo TN FINANCE, na opção de exclusão de conta. Para pedir ajuda ou solicitar a exclusão sem conseguir acessar o aplicativo, envie uma mensagem para **tnfinancebrasil@gmail.com** com o assunto **Exclusão de conta TN FINANCE**.
+## Como excluir sua conta
+A exclusão da conta TN FINANCE deve ser iniciada e concluída pelo próprio usuário dentro do aplicativo, usando a opção de exclusão de conta disponível nas configurações.
 
-No pedido, informe o e-mail Google usado no TN FINANCE. Não envie senha, código de autenticação, token ou dados bancários. O responsável poderá solicitar informações adicionais proporcionais para confirmar que o pedido é do titular.
+O processo no aplicativo solicita a autenticação necessária e a autorização de acesso ao espaço privado do TN FINANCE no Google Drive para tentar remover os backups. Siga as instruções exibidas na tela até receber a confirmação do resultado. Se ocorrer uma falha, não presuma que a exclusão foi concluída; siga a orientação do aplicativo e tente novamente quando solicitado.
 
-## Prazo de atendimento externo
-O endereço **tnfinancebrasil@gmail.com** é acompanhado pelo responsável. Após o recebimento e a verificação razoável da titularidade, o prazo operacional informado para concluir o atendimento é de **até 30 dias corridos**. Se forem necessárias informações adicionais ou ocorrer impedimento técnico, o solicitante será informado.
+## Precisa de ajuda?
+Se você não encontrar a opção de exclusão ou tiver dificuldade para concluir o processo, envie uma mensagem para **tnfinancebrasil@gmail.com** com o assunto **Ajuda para exclusão de conta TN FINANCE**.
 
-## O que será excluído
-Após a verificação do pedido, o procedimento deve abranger a conta de autenticação do TN FINANCE, movimentações, orçamentos e backups do TN FINANCE armazenados no espaço privado do aplicativo no Google Drive, além dos dados locais nos aparelhos em que a limpeza for concluída.
+Informe apenas o e-mail Google utilizado no TN FINANCE e descreva a dificuldade. O suporte responderá com orientações para que você conclua a exclusão dentro do aplicativo.
+
+**O e-mail é um canal de suporte e orientação; não é um canal para executar a exclusão da conta em nome do usuário.** O responsável não realizará exclusões manuais de contas, dados do Firestore ou backups do Google Drive com base apenas em uma mensagem de e-mail.
+
+Nunca envie senha, código de autenticação, token de acesso ou dados bancários. O suporte não deve solicitar essas informações.
+
+## O que o processo de exclusão no aplicativo abrange
+Quando concluído com sucesso, o fluxo do aplicativo:
+- remove a conta de autenticação do TN FINANCE;
+- exclui as movimentações e os orçamentos armazenados na nuvem;
+- tenta excluir os backups do TN FINANCE no espaço privado do aplicativo no Google Drive;
+- limpa os dados locais do aparelho em que a exclusão foi iniciada.
 
 A exclusão da conta TN FINANCE não exclui a conta Google do usuário. Arquivos JSON exportados manualmente para outros locais e cópias que o próprio usuário tenha compartilhado ou armazenado fora do espaço privado do TN FINANCE não são apagados pelo aplicativo.
 
-## Registro mínimo de bloqueio e limitações técnicas
-Um marcador mínimo de bloqueio no Firestore, contendo o UID Firebase, o estado de exclusão e o horário da solicitação, é mantido sem prazo automático de remoção para impedir gravações tardias e a recriação de dados por sessões antigas. Assim, embora os dados financeiros e a conta de autenticação sejam excluídos pelo procedimento, esse identificador mínimo permanece armazenado enquanto o mecanismo de proteção estiver em uso.
+## Aparelhos offline e registro técnico
+Aparelhos que estejam offline não recebem uma limpeza remota imediata. Quando voltarem a ficar conectados e o aplicativo reconhecer o marcador de exclusão da conta, a limpeza local poderá ser executada. Por isso, abra o TN FINANCE nos outros aparelhos conectados à mesma conta e confirme que os dados foram removidos antes de voltar a usar o aplicativo.
 
-Aparelhos que estejam offline não recebem uma limpeza remota imediata. O usuário deverá abrir o aplicativo nesses aparelhos e seguir as instruções de limpeza antes de voltar a usar a conta. Falhas de rede podem exigir nova tentativa para confirmar a remoção de backups no Google Drive.
+O sistema mantém um marcador mínimo de bloqueio no Firestore, contendo o UID Firebase, o estado de exclusão e o horário da solicitação, sem prazo automático de remoção enquanto esse mecanismo de proteção estiver em uso. Esse marcador impede gravações tardias e a recriação de dados por sessões antigas. Assim, os dados financeiros e a conta de autenticação são removidos pelo fluxo, mas esse identificador técnico mínimo permanece armazenado.
+
+A remoção dos backups do Google Drive pode depender de autorização e conectividade. Se o aplicativo informar que houve falha ou que a exclusão está pendente, siga as instruções apresentadas e não considere o processo finalizado até obter a confirmação.
 
 ## Contato
 **TN TECNOLOGIA**  
