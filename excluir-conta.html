@@ -38,6 +38,7 @@ button{border:0;border-radius:12px;padding:14px 18px;font-weight:700;font-size:1
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, deleteUser, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, doc, runTransaction, collection, getDocs, query, limit, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -56,7 +57,14 @@ let auth,db,currentUser;
 const setStatus=(s)=>statusEl.textContent=s;
 const ready=!firebaseConfig.apiKey.startsWith("PREENCHER_")&&!firebaseConfig.appId.startsWith("PREENCHER_");
 if(!ready){loginBtn.disabled=true;setStatus("Configuração pendente: o responsável precisa cadastrar um aplicativo Web no Firebase e inserir os dados públicos de configuração antes de publicar esta página.");}
-else {const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);}
+else {
+ const app=initializeApp(firebaseConfig);
+ initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider("6LdJakYuAAAAMEZ9RZCRobb3Hx-NYER4p5bb-L8"),
+  isTokenAutoRefreshEnabled: true
+ });
+ auth=getAuth(app);db=getFirestore(app);
+}
 loginBtn.addEventListener("click",async()=>{
  if(!ready)return;
  loginBtn.disabled=true;setStatus("Abrindo autenticação Google…");
