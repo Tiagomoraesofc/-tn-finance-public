@@ -1,3 +1,8 @@
+---
+title: "Política de Privacidade — TN FINANCE"
+permalink: /privacidade.html
+---
+
 # Política de Privacidade — TN FINANCE
 > **RASCUNHO PARA REVISÃO — NÃO PUBLICAR AINDA.** Antes da publicação, ainda é necessário conferir os escopos OAuth efetivamente solicitados, as declarações de coleta/compartilhamento dos SDKs e realizar validação jurídica adequada.
 
