@@ -25,9 +25,13 @@ Este documento registra a configuração já realizada e as verificações ainda
 
 Se a exclusão da conta Auth falhar depois que os dados financeiros já foram apagados, o marcador mantém a conta bloqueada. O usuário pode autenticar novamente na página para tentar concluir a etapa pendente.
 
+## Validação funcional mais recente
+
+Em 13/12/2026, após as alterações de verificação diretamente no servidor e correção da chave reCAPTCHA, o responsável relatou a mensagem de conclusão da exclusão web em novo teste. A consulta independente ao Firebase Authentication e Firestore para esse teste específico não foi realizada nesta revisão. A validação de volume elevado e interrupções de ponta a ponta continua pendente.
+
 ## Limitações e testes ainda necessários
 
-- App Check Web integrado via reCAPTCHA Enterprise/Fraud Defense, com diagnóstico opcional em `excluir-conta.html?diagnostico=1`. Confirmar emissão de token no navegador real; o teste não exige autenticação nem exclusão de dados, e não mostra o token. A emissão não comprova obrigatoriedade no servidor. Manter App Check em monitoramento enquanto clientes legítimos não forem validados.
+- App Check Web integrado via reCAPTCHA Enterprise/Fraud Defense. Em 13/12/2026, o responsável confirmou emissão de token na página independente `diagnostico-appcheck.html`, após correção da chave pública reCAPTCHA. A emissão não comprova obrigatoriedade no servidor; manter monitoramento enquanto clientes legítimos não forem validados.
 - A página web não apaga diretamente os dados locais dos aparelhos. O aplicativo deve reconhecer o marcador quando o aparelho voltar a ficar online e for aberto.
 - O teste de limpeza local em um segundo aparelho que permaneceu offline ainda precisa ser executado com uma conta exclusivamente de teste.
 - Não foi realizado teste de exclusão com mais de 400 documentos por subcoleção.
