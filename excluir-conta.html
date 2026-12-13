@@ -44,10 +44,12 @@ import { getFirestore, doc, runTransaction, collection, getDocs, query, limit, w
 // Preencher com a configuração do aplicativo Web cadastrado no Firebase Console.
 // Nunca inserir chave privada ou credencial de Admin SDK nesta página.
 const firebaseConfig = {
-  apiKey: "PREENCHER_API_KEY",
+  apiKey: "AIzaSyDgyU1-su50AoB-ay5TV22ZRaHJHlM8uA",
   authDomain: "tn-finance-516922.firebaseapp.com",
   projectId: "tn-finance-516922",
-  appId: "PREENCHER_APP_ID_WEB"
+  storageBucket: "tn-finance-516922.firebasestorage.app",
+  messagingSenderId: "701137106637",
+  appId: "1:701137106637:web:9d5237b51fcd5318d1db84"
 };
 const statusEl=document.getElementById("status"), loginBtn=document.getElementById("login"), deleteBtn=document.getElementById("delete"), confirmBox=document.getElementById("confirm"), ack=document.getElementById("ack"), accountEl=document.getElementById("account");
 let auth,db,currentUser;
