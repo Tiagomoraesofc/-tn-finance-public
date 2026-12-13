@@ -6,20 +6,21 @@ title: Início
 
 ## TN FINANCE
 
-Este espaço reúne as informações institucionais do aplicativo TN FINANCE, desenvolvido sob a marca TN TECNOLOGIA.
+Este é o site público de informações do aplicativo TN FINANCE, desenvolvido sob a marca TN TECNOLOGIA.
 
-> **PRÉ-VISUALIZAÇÃO — NÃO É UM SITE OFICIAL PUBLICADO.** As páginas abaixo continuam em revisão. Não utilize estes endereços como políticas vigentes até a conclusão da revisão técnica e jurídica e a publicação autorizada.
+### Informações e direitos do usuário
 
-### Documentos em revisão
+- [Política de Privacidade](privacidade.html)
+- [Exclusão de conta TN FINANCE](exclusao-de-conta.html)
+- [Abrir página para concluir a exclusão da conta](excluir-conta.html)
 
-- [Rascunho da Política de Privacidade](privacidade.html)
-- [Rascunho de orientação para exclusão de conta](exclusao-de-conta.html)
+A página externa de exclusão permite autenticar com a mesma Conta Google utilizada no TN FINANCE e concluir a exclusão da conta e dos dados financeiros sincronizados. Leia a política e as orientações de exclusão para conhecer as limitações, incluindo a limpeza local em aparelhos que estejam offline e a permanência de arquivos exportados ou backups antigos do Google Drive.
 
-### Contato
+### Suporte e privacidade
 
-Para suporte e orientação: **tnfinancebrasil@gmail.com**
+Para suporte, dúvidas sobre privacidade ou orientação para concluir uma exclusão: **tnfinancebrasil@gmail.com**.
 
-O e-mail é destinado a suporte. A exclusão da conta deve ser concluída pelo próprio usuário dentro do aplicativo.
+Não envie senhas, códigos de autenticação ou tokens por e-mail.
 
 ---
 
