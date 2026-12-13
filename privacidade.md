@@ -47,7 +47,8 @@ Falhas de rede ou de autorização durante a exclusão de backups do Drive podem
 O titular pode solicitar confirmação de tratamento, acesso, correção e informações sobre compartilhamento pelo e-mail **tnfinancebrasil@gmail.com**. Pedidos de exclusão da conta TN FINANCE devem ser concluídos pelo próprio usuário dentro do aplicativo; o suporte por e-mail poderá orientar esse procedimento. Os direitos são atendidos observadas as hipóteses legais de retenção e as limitações técnicas descritas nesta política.
 
 ## 10. Crianças e adolescentes
-O TN FINANCE não é projetado especificamente para crianças. **A faixa etária mínima e a elegibilidade de uso ainda precisam ser definidas antes do lançamento** e refletidas nas configurações e declarações da Google Play.
+O TN FINANCE é destinado exclusivamente a pessoas com **18 anos ou mais**. Menores de 18 anos não estão autorizados a criar ou utilizar uma conta no aplicativo. Essa restrição deverá ser refletida nas configurações de público-alvo, classificação etária e declarações da Google Play antes do lançamento.
+
 
 ## 11. Alterações
 Esta política poderá ser atualizada quando houver mudanças no aplicativo, nos serviços utilizados ou nas obrigações legais. A versão vigente deverá ficar disponível em uma URL pública e estável.
