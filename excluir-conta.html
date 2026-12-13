@@ -61,7 +61,7 @@ if(!ready){loginBtn.disabled=true;setStatus("Configuração pendente: o respons�
 else {
  const app=initializeApp(firebaseConfig);
  appCheck=initializeAppCheck(app, {
-  provider: new ReCaptchaEnterpriseProvider("6LdJakYuAAAAMEZ9RZCRobb3Hx-NYER4p5bb-L8"),
+  provider: new ReCaptchaEnterpriseProvider("6LdJakYuAAAAAMEZ9RZCRobb3Hx-NYER4p5bb-L8"),
   isTokenAutoRefreshEnabled: true
  });
  auth=getAuth(app);db=getFirestore(app);
