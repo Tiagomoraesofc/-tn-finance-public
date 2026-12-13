@@ -24,7 +24,7 @@ button.addEventListener("click",async()=>{
   stage="Inicialização do App Check";statusEl.textContent=stage+"…";
   if(!appCheck){
    const app=appSdk.getApps().length?appSdk.getApp():appSdk.initializeApp(firebaseConfig);
-   appCheck=checkSdk.initializeAppCheck(app,{provider:new checkSdk.ReCaptchaEnterpriseProvider("6LdJakYuAAAAMEZ9RZCRobb3Hx-NYER4p5bb-L8"),isTokenAutoRefreshEnabled:false});
+   appCheck=checkSdk.initializeAppCheck(app,{provider:new checkSdk.ReCaptchaEnterpriseProvider("6LdJakYuAAAAAMEZ9RZCRobb3Hx-NYER4p5bb-L8"),isTokenAutoRefreshEnabled:false});
   }
   stage="Emissão do token";statusEl.textContent=stage+"…";
   const response=await checkSdk.getToken(appCheck,true);
