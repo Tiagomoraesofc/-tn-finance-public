@@ -1,3 +1,8 @@
+---
+title: "Exclusão de Conta — TN FINANCE"
+permalink: /exclusao-de-conta.html
+---
+
 # Orientação para exclusão de conta — TN FINANCE
 > **RASCUNHO PARA REVISÃO — NÃO PUBLICAR AINDA.** Esta página deve ser publicada somente depois da revisão final do texto e da confirmação dos canais de suporte.
 
