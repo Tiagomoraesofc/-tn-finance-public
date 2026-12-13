@@ -49,7 +49,7 @@ O usuário poderá iniciar a exclusão pelo próprio aplicativo e, após a ativa
 Backups antigos que tenham sido enviados ao Google Drive por versões anteriores não são removidos pelo fluxo atual de exclusão da conta. Se desejar apagá-los, o usuário deverá entrar na própria conta Google e removê-los manualmente. Arquivos JSON exportados para outros locais também não são removidos pelo aplicativo.
 
 ## 9. Direitos do titular
-O titular pode solicitar confirmação de tratamento, acesso, correção e informações sobre compartilhamento pelo e-mail **tnfinancebrasil@gmail.com**. Pedidos de exclusão da conta TN FINANCE devem ser concluídos pelo próprio usuário dentro do aplicativo; o suporte por e-mail poderá orientar esse procedimento. Os direitos são atendidos observadas as hipóteses legais de retenção e as limitações técnicas descritas nesta política.
+O titular pode solicitar confirmação de tratamento, acesso, correção e informações sobre compartilhamento pelo e-mail **tnfinancebrasil@gmail.com**. Pedidos de exclusão da conta TN FINANCE poderão ser concluídos pelo próprio usuário dentro do aplicativo ou, após a ativação e validação, pela página externa de exclusão; o suporte por e-mail poderá orientar esse procedimento. Os direitos são atendidos observadas as hipóteses legais de retenção e as limitações técnicas descritas nesta política.
 
 ## 10. Crianças e adolescentes
 O TN FINANCE é destinado exclusivamente a pessoas com **18 anos ou mais**. Menores de 18 anos não estão autorizados a criar ou utilizar uma conta no aplicativo. Essa restrição deverá ser refletida nas configurações de público-alvo, classificação etária e declarações da Google Play antes do lançamento.
