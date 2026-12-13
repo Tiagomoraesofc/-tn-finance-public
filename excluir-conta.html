@@ -6,7 +6,7 @@
 <title>Excluir conta — TN FINANCE</title>
 <style>
 :root{color-scheme:dark;--bg:#080d0b;--panel:#111b16;--line:#26382d;--green:#45d483;--text:#f2f7f3;--muted:#b4c2b8;--danger:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px}
 main{max-width:680px;margin:5vh auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,40px)}
 h1{margin-top:0;font-size:1.8rem}p,li{color:var(--muted)}strong{color:var(--text)}
 button{border:0;border-radius:12px;padding:14px 18px;font-weight:700;font-size:1rem;cursor:pointer;width:100%;margin-top:12px}
@@ -33,14 +33,15 @@ button{border:0;border-radius:12px;padding:14px 18px;font-weight:700;font-size:1
 <label id="confirm" hidden><input type="checkbox" id="ack"><span>Confirmo que quero excluir permanentemente minha conta TN FINANCE e os dados financeiros sincronizados. Entendo que essa ação não pode ser desfeita.</span></label>
 <button id="delete" hidden disabled>Excluir minha conta TN FINANCE</button>
 <div id="status" role="status" aria-live="polite"></div>
+<div id="diagnostic" hidden class="notice"><strong>Diagnóstico de integridade</strong><p>Este teste não acessa nem exclui dados financeiros e não exige login.</p><button id="check-app">Verificar App Check</button><p id="check-result" role="status" aria-live="polite"></p></div>
 <div class="notice"><strong>Retenção técnica:</strong> para impedir que aparelhos antigos recriem dados após a exclusão, o sistema mantém um marcador mínimo de bloqueio no Firestore (UID e horário da solicitação). Os dados financeiros e a conta de autenticação são excluídos; esse marcador técnico permanece conforme explicado na política de privacidade.</div>
 <p><small>TN TECNOLOGIA · Suporte: tnfinancebrasil@gmail.com</small></p>
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, deleteUser, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, doc, runTransaction, collection, getDocs, query, limit, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, doc, runTransaction, collection, getDocsFromServer, getDocFromServer, query, limit, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // Preencher com a configuração do aplicativo Web cadastrado no Firebase Console.
 // Nunca inserir chave privada ou credencial de Admin SDK nesta página.
@@ -53,21 +54,35 @@ const firebaseConfig = {
   appId: "1:701137106637:web:9d5237b51fcd5318d1db84"
 };
 const statusEl=document.getElementById("status"), loginBtn=document.getElementById("login"), deleteBtn=document.getElementById("delete"), confirmBox=document.getElementById("confirm"), ack=document.getElementById("ack"), accountEl=document.getElementById("account");
-let auth,db,currentUser;
+let auth,db,currentUser,appCheck;
 const setStatus=(s)=>statusEl.textContent=s;
 const ready=!firebaseConfig.apiKey.startsWith("PREENCHER_")&&!firebaseConfig.appId.startsWith("PREENCHER_");
 if(!ready){loginBtn.disabled=true;setStatus("Configuração pendente: o responsável precisa cadastrar um aplicativo Web no Firebase e inserir os dados públicos de configuração antes de publicar esta página.");}
 else {
  const app=initializeApp(firebaseConfig);
- initializeAppCheck(app, {
+ appCheck=initializeAppCheck(app, {
   provider: new ReCaptchaEnterpriseProvider("6LdJakYuAAAAMEZ9RZCRobb3Hx-NYER4p5bb-L8"),
   isTokenAutoRefreshEnabled: true
  });
  auth=getAuth(app);db=getFirestore(app);
 }
+if(ready && new URLSearchParams(window.location.search).get("diagnostico")==="1"){
+ const panel=document.getElementById("diagnostic"), button=document.getElementById("check-app"), result=document.getElementById("check-result");
+ panel.hidden=false;
+ button.addEventListener("click",async()=>{
+  button.disabled=true;result.textContent="Solicitando token de integridade…";
+  try{
+   const response=await getToken(appCheck,true);
+   if(!response.token)throw new Error("Token ausente");
+   result.textContent="App Check Web: token obtido com sucesso.";
+  }catch(e){
+   result.textContent="App Check Web: falha — "+(e.code||e.name||"erro");
+  }finally{button.disabled=false;}
+ });
+}
 loginBtn.addEventListener("click",async()=>{
  if(!ready)return;
- loginBtn.disabled=true;setStatus("Abrindo autenticação Google…");
+ loginBtn.disabled=true;deleteBtn.disabled=true;deleteBtn.hidden=true;confirmBox.hidden=true;accountEl.hidden=true;ack.checked=false;currentUser=null;setStatus("Abrindo autenticação Google…");
  try{
   const result=await signInWithPopup(auth,new GoogleAuthProvider());
   currentUser=result.user;
@@ -81,7 +96,7 @@ ack.addEventListener("change",()=>{deleteBtn.disabled=!ack.checked||!currentUser
 async function deleteCollectionInChunks(uid,name){
  const ref=collection(db,"users",uid,name);
  while(true){
-  const snap=await getDocs(query(ref,limit(400)));
+  const snap=await getDocsFromServer(query(ref,limit(400)));
   if(snap.empty)break;
   const batch=writeBatch(db);
   snap.docs.forEach(d=>batch.delete(d.ref));
@@ -89,7 +104,7 @@ async function deleteCollectionInChunks(uid,name){
  }
 }
 deleteBtn.addEventListener("click",async()=>{
- if(!currentUser||!ack.checked)return;
+ if(!currentUser||!ack.checked||auth.currentUser?.uid!==currentUser.uid)return;
  const uid=currentUser.uid;
  const ok=window.confirm("Última confirmação: excluir a conta TN FINANCE e os dados financeiros sincronizados?");
  if(!ok)return;
@@ -105,14 +120,21 @@ deleteBtn.addEventListener("click",async()=>{
   setStatus("Etapa 2 de 3: excluindo movimentações e orçamentos…");
   await deleteCollectionInChunks(uid,"movements");
   await deleteCollectionInChunks(uid,"budgets");
+  const [remainingMovements,remainingBudgets,marker]=await Promise.all([
+   getDocsFromServer(query(collection(db,"users",uid,"movements"),limit(1))),
+   getDocsFromServer(query(collection(db,"users",uid,"budgets"),limit(1))),
+   getDocFromServer(parent)
+  ]);
+  if(!remainingMovements.empty||!remainingBudgets.empty||marker.data()?.deletionStatus!=="deleting")throw new Error("O servidor não confirmou a limpeza e o bloqueio.");
+  if(auth.currentUser?.uid!==uid)throw new Error("A conta autenticada mudou. Entre novamente.");
   setStatus("Etapa 3 de 3: excluindo a conta de autenticação…");
-  await deleteUser(currentUser);
+  await deleteUser(auth.currentUser);
   currentUser=null;
   setStatus("Solicitação concluída: a conta TN FINANCE e os dados financeiros sincronizados foram excluídos. Aparelhos que estiverem offline deverão se conectar à internet e abrir o aplicativo para concluir a limpeza local. Arquivos JSON exportados e backups antigos no Google Drive não são apagados por este processo.");
   accountEl.hidden=true;confirmBox.hidden=true;deleteBtn.hidden=true;loginBtn.hidden=true;
  }catch(e){
   setStatus("Não foi possível confirmar a conclusão da exclusão. Código: "+(e.code||"erro")+" — "+e.message+"\nSe a conta já foi bloqueada, ela continuará impedida de sincronizar. Entre novamente com a mesma Conta Google nesta página e tente concluir a exclusão. Suporte: tnfinancebrasil@gmail.com");
-  deleteBtn.disabled=false;ack.disabled=false;
+  deleteBtn.disabled=true;ack.disabled=false;ack.checked=false;
  }finally{loginBtn.disabled=false;}
 });
 </script>
